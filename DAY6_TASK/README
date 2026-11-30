@@ -1,0 +1,109 @@
+# Day 6 – LangGraph Workflow and Conditional Routing
+
+## Project: FoodieHub Restaurant
+
+This project demonstrates a restaurant customer-support workflow using **LangGraph** and conditional routing. It classifies a customer's message and sends it to the appropriate node to provide a menu response, handle an order request, or answer a general enquiry.
+
+## Features
+
+- Classifies customer messages into three intents: `menu`, `order`, and `general`.
+- Provides sample menu items and prices.
+- Handles food-order enquiries.
+- Answers general questions about location, opening hours, payments, delivery, cancellations, and table reservations.
+- Uses conditional edges in LangGraph to route each message.
+- Streams workflow updates and tests all three routing branches.
+
+## Project Structure
+
+```text
+day 6 task/
+├── task.py
+└── README.md
+```
+
+## Requirements
+
+- Python 3.9 or later
+- LangGraph
+- IPython
+
+## Installation
+
+Install the required packages:
+
+```bash
+pip install langgraph ipython
+```
+
+## How to Run
+
+1. Download or clone this project.
+2. Open a terminal in the project folder.
+3. Install the required packages.
+4. Run the Python file:
+
+```bash
+python task.py
+```
+
+You can also run `task.py` in Jupyter Notebook or Google Colab to view the workflow graph inline.
+
+## Workflow
+
+The workflow follows these steps:
+
+1. **Classifier Node:** Identifies the customer's intent.
+2. **Menu Node:** Responds to menu and food-price questions.
+3. **Order Node:** Asks for details needed to place a food order.
+4. **General Enquiry Node:** Handles general restaurant questions.
+5. **Conditional Router:** Selects the correct node based on the classified intent.
+6. **End:** The selected node returns its response and finishes the workflow.
+
+```text
+                 START
+                   |
+             Classifier Node
+                   |
+          Conditional Routing
+             /      |      \
+          Menu    Order   General
+           Node    Node     Node
+             \      |      /
+                   END
+```
+
+## Sample Menu
+
+The program includes these sample menu items and prices:
+
+| Food Item | Price |
+|---|---:|
+| Idly | Rs. 30 |
+| Dosa | Rs. 50 |
+| Masala Dosa | Rs. 70 |
+| Veg Fried Rice | Rs. 100 |
+| Paneer Biryani | Rs. 160 |
+| Chicken Biryani | Rs. 180 |
+| Veg Meals | Rs. 120 |
+| Burger | Rs. 90 |
+| Pizza | Rs. 150 |
+| Tea | Rs. 15 |
+| Coffee | Rs. 25 |
+
+These are example values defined in the code.
+
+## Test Cases
+
+The program tests three conditional branches:
+
+| Customer Message | Expected Intent |
+|---|---|
+| What is the price of dosa? | `menu` |
+| I want to place an order for biryani. | `order` |
+| Where is FoodieHub located? | `general` |
+
+At the end, the program displays the total tests, passed tests, failed tests, and pass percentage.
+
+## Note
+
+This is an educational demonstration. The menu, prices, restaurant details, and responses are sample data. It does not connect to a live restaurant ordering, payment, or delivery system.
