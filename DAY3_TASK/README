@@ -1,0 +1,82 @@
+# 🍽️ Day 3 – Restaurant Chatbot with Conversation Memory
+
+## 📌 Project Overview
+
+This project focuses on building an AI-powered Restaurant Chatbot using LangChain and Groq LLM. The chatbot interacts with customers, provides restaurant menu information, answers food-related questions, and remembers previous conversations.
+
+## 🎯 Objectives
+
+- Build a conversational AI chatbot.
+- Integrate Groq LLM using LangChain.
+- Create a restaurant system prompt.
+- Implement conversation memory.
+- Maintain chat history.
+- Enable direct interaction with the chatbot.
+
+## 🛠️ Technologies Used
+
+- Python
+- Google Colab
+- LangChain
+- Groq LLM
+- ChatPromptTemplate
+- MessagesPlaceholder
+- Conversation History
+
+## 🍕 Restaurant Menu
+
+| Food Item | Price |
+|---|---:|
+| Biryani | ₹180 |
+| Pizza | ₹250 |
+| Burger | ₹120 |
+| Fried Rice | ₹150 |
+| Ice Cream | ₹80 |
+
+## ⚙️ Implementation Steps
+
+1. Installed required Python packages.
+2. Connected Groq API.
+3. Imported LangChain libraries.
+4. Created restaurant system prompt.
+5. Designed chat prompt template.
+6. Created an LLM chain.
+7. Implemented conversation history.
+8. Created an `ask()` function.
+9. Tested chatbot responses.
+10. Implemented direct chatting functionality.
+
+## 💬 Sample Conversations
+
+**Customer:** Hi, my name is Ravi. What food is available?
+
+**Restaurant Bot:** Welcome Ravi! We have Biryani, Pizza, Burger, Fried Rice and Ice Cream.
+
+**Customer:** What is the price of Biryani?
+
+**Restaurant Bot:** Biryani costs ₹180.
+
+**Customer:** What is my name?
+
+**Restaurant Bot:** Your name is Ravi!
+
+## ✨ Key Features
+
+- Interactive chatbot.
+- Restaurant menu information.
+- Food price enquiry.
+- Conversation history.
+- Customer name memory.
+- Direct chat interface.
+
+## 📌 Expected Outcome
+
+Successfully developed a Restaurant Chatbot using LangChain and Groq that answers customer questions and remembers previous conversations.
+
+## 🏁 Conclusion
+
+Day 3 demonstrates the fundamentals of conversational AI and memory management using LangChain. This chatbot provides a foundation for developing advanced restaurant AI agents.
+
+**Project:** Restaurant AI Chatbot  
+**Day:** 3  
+**Domain:** Agentic AI
