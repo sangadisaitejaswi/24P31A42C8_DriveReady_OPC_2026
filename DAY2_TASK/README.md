@@ -1,78 +1,65 @@
-# Day 2 - AI Student Study Planner
+# 🍽️ Smart Restaurant AI Assistant
 
-## Project Description
-A Python application that uses the **Groq API directly through the Groq Python SDK, without LangChain**, to generate a personalized exam preparation plan.
+## 📌 Project Overview
 
-The student enters their subjects, difficult topics, exam date, and available study hours. The application sends these details to a Groq-hosted language model and displays a suggested study plan.
+Smart Restaurant AI Assistant is an AI-powered food recommendation application developed using Python and Groq LLM.
 
-## Objectives
-- Connect a Python program to an LLM provider using its Python SDK.
-- Send messages to a chat-completion model and receive a response.
-- Use user input to generate a personalized result.
-- Practice secure API-key handling and error handling.
+It helps customers choose suitable food items based on their food preferences, number of people, budget, and dietary requirements.
 
-## Technologies Used
+The application analyzes customer details and generates personalized restaurant food suggestions with estimated bills.
+
+## 🎯 Objectives
+
+- Build an AI-powered restaurant assistant.
+- Understand customer food preferences.
+- Recommend suitable food items.
+- Generate estimated bills based on menu prices.
+- Suggest food according to customer budgets.
+- Consider dietary requirements and allergies.
+
+## 🛠️ Technologies Used
+
 - Python
 - Groq Python SDK
-- Groq API
-- Google Colab or a local Python environment
+- Groq LLM
+- Google Colab
+- OS Module
 
-## Features
-1. Accepts the student's name and subjects.
-2. Collects difficult topics, exam date, and daily study hours.
-3. Generates a day-wise study timetable.
-4. Includes revision sessions and breaks.
-5. Saves the generated plan in `study_plan.txt`.
+## 🤖 AI Model
 
-## Installation
-```bash
-pip install groq
-```
+- Model: `openai/gpt-oss-120b`
+- Temperature: `0.3`
+- API: Groq API
 
-## API Key Setup
-Create or use a Groq API key from https://console.groq.com/keys.
+## 🍕 Restaurant Menu
 
-Set it as an environment variable named `GROQ_API_KEY`.
+| Food Item | Price |
+|---|---:|
+| Biryani | ₹180 |
+| Pizza | ₹250 |
+| Burger | ₹120 |
+| Fried Rice | ₹150 |
+| Ice Cream | ₹80 |
 
-**Windows PowerShell:**
-```powershell
-$env:GROQ_API_KEY="your_api_key"
-```
+## ⚙️ Working Process
 
-**macOS/Linux:**
-```bash
-export GROQ_API_KEY="your_api_key"
-```
+1. Import the required Python libraries.
+2. Configure the Groq API key.
+3. Initialize the Groq client.
+4. Define the restaurant menu and prices.
+5. Collect customer details.
+6. Accept food preferences, budget, number of people, and dietary requirements.
+7. Construct a prompt using customer information.
+8. Send the prompt to the Groq LLM.
+9. Generate personalized food recommendations.
+10. Calculate and display the estimated bill.
+11. Save the suggestions in a text file.
 
-**Google Colab:**
-1. Open the Secrets panel (key icon).
-2. Add a secret named `GROQ_API_KEY`.
-3. Paste your Groq API key as its value.
-4. Turn Notebook access ON.
+## ✨ Key Features
 
-Then run:
-```python
-from google.colab import userdata
-import os
-
-os.environ["GROQ_API_KEY"] = userdata.get("GROQ_API_KEY")
-```
-
-Never write your real API key in `task.py`, `README.md`, notebook outputs, or a public GitHub repository.
-
-## How to Run
-```bash
-python task.py
-```
-
-Enter the requested details when prompted. The generated study plan will be displayed and saved to `study_plan.txt`.
-
-## How It Works
-1. The program collects student details using Python `input()`.
-2. The Groq client reads the API key from the environment.
-3. The program sends a system message and the student's details to the Groq API.
-4. The model generates a personalized study plan.
-5. The program prints the result and saves it to a text file.
-
-## Learning Outcome
-This task demonstrates how to call a language model directly using the Groq Python SDK, without using LangChain.
+- **Personalized Recommendations:** Suggests food based on customer preferences.
+- **Budget-Based Suggestions:** Recommends items within the customer's budget.
+- **Menu-Based Responses:** Uses predefined restaurant menu items and prices.
+- **Dietary Requirements:** Considers customer dietary needs and allergies.
+- **Estimated Billing:** Displays item quantities, prices, and estimated totals.
+- **File Storage
