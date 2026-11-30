@@ -1,0 +1,59 @@
+# Day 4 – Smart Restaurant Order Management System
+
+## Project Overview
+On Day 4, I developed a basic order management system for the Smart Restaurant project using Python and Google Sheets.
+
+The system allows customers to enter their name, select a food item, and provide the quantity. The order details are automatically saved in a Google Spreadsheet.
+
+## Objectives
+- Connect Python with Google Sheets.
+- Create a restaurant menu using Python.
+- Accept customer order details.
+- Calculate the total bill.
+- Store order information in Google Sheets.
+
+## Technologies Used
+- Python
+- Google Colab
+- Google Sheets
+- gspread
+- Google Authentication
+
+## Restaurant Menu
+
+| Food Item | Price |
+|---|---:|
+| Biryani | ₹180 |
+| Pizza | ₹250 |
+| Burger | ₹120 |
+| Fried Rice | ₹150 |
+| Ice Cream | ₹80 |
+
+## Implementation
+1. Installed the required Python libraries.
+2. Authenticated Google Colab with Google Sheets.
+3. Created a spreadsheet named **Restaurant Orders**.
+4. Added columns for Date, Customer Name, Food Item, Quantity, Unit Price, and Total.
+5. Created a Python function to accept and save customer orders.
+6. Calculated the total amount based on item price and quantity.
+
+## Sample Order
+
+- Customer Name: Ravi
+- Food Item: Biryani
+- Quantity: 2
+- Unit Price: ₹180
+- Total Amount: ₹360
+
+## Features
+- Simple restaurant ordering interface.
+- Automatic bill calculation.
+- Google Sheets integration.
+- Automatic order storage.
+- Easy order record management.
+
+## Expected Outcome
+Successfully created a basic restaurant order management system that saves customer order details in Google Sheets.
+
+## Conclusion
+Day 4 helped me understand how to integrate Python applications with Google Sheets. This system makes restaurant order recording and basic bill calculation easier.
