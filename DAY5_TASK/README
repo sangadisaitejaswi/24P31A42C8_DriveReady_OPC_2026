@@ -1,0 +1,73 @@
+
+# Day 5 - Agentic AI: Smart Restaurant Chatbot
+
+## Overview
+This project develops a Smart Restaurant Chatbot using Agentic AI concepts. It answers customer questions about restaurant menus, prices, opening hours, takeaway services, and payment methods.
+
+## Features
+- Answers questions about food items and prices.
+- Provides restaurant opening hours.
+- Gives takeaway information.
+- Provides payment method details.
+- Uses semantic search to retrieve relevant information.
+- Generates answers using a Large Language Model (LLM).
+- Provides interactive chatbot conversations.
+
+## Technologies Used
+- Python
+- LangChain
+- Groq LLM
+- Hugging Face Embeddings
+- Chroma Vector Database
+- Google Colab
+
+## Restaurant Information
+
+| Food Item | Price |
+|---|---:|
+| Biryani | Rs. 180 |
+| Pizza | Rs. 250 |
+| Burger | Rs. 120 |
+| Fried Rice | Rs. 150 |
+| Ice Cream | Rs. 80 |
+
+**Opening Hours:** 10 AM to 10 PM
+
+**Takeaway:** Available
+
+**Payment Methods:** Cash and Online Payments
+
+## Working Process
+1. Import the required libraries.
+2. Configure the Groq API key.
+3. Initialize the Groq language model.
+4. Create restaurant information documents.
+5. Generate embeddings using Hugging Face.
+6. Store documents in Chroma Vector Database.
+7. Retrieve relevant information using a retriever.
+8. Generate answers using the LLM.
+9. Display responses through an interactive chatbot.
+
+## Installation
+
+Install the required libraries:
+
+```bash
+pip install -U langchain langchain-groq langchain-chroma langchain-huggingface sentence-transformers
+```
+
+## Execution
+1. Open the notebook in Google Colab.
+2. Configure your Groq API key in Colab Secrets as `GROQ_API_KEY`.
+3. Execute all cells in sequence.
+4. Ask questions about the restaurant.
+5. Type `exit`, `quit`, or `bye` to stop the chatbot.
+
+## Sample Questions
+- What is the price of Biryani?
+- What are the restaurant opening hours?
+- Is takeaway available?
+- What payment methods are accepted?
+
+## Conclusion
+This project demonstrates how Agentic AI concepts, Large Language Models, embeddings, and vector databases can be used to build an intelligent restaurant chatbot that provides relevant information to customers.
