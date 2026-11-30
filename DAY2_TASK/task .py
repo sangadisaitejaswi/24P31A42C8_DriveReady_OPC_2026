@@ -1,69 +1,106 @@
 """
-Day 2 - AI Student Study Planner
+Smart Restaurant AI Assistant
 Uses the Groq Python SDK directly (without LangChain).
 
 Install: pip install groq
 Set GROQ_API_KEY as an environment variable before running.
+In Google Colab, add GROQ_API_KEY in the Secrets panel and enable notebook access.
 Never paste your API key into this file or upload it to GitHub.
 """
+
 import os
 from groq import Groq
 
 
-def get_student_details():
-    print("\n===== AI STUDENT STUDY PLANNER =====\n")
+# Edit these items and prices to match your restaurant's actual menu.
+RESTAURANT_MENU = {
+    "Biryani": 180,
+    "Pizza": 250,
+    "Burger": 120,
+    "Fried Rice": 150,
+    "Ice Cream": 80,
+}
+
+
+def get_customer_details():
+    print("\n===== SMART RESTAURANT AI ASSISTANT =====\n")
     name = input("Enter your name: ").strip()
-    subjects = input("Enter your subjects (comma-separated): ").strip()
-    difficult_topics = input("Enter topics you find difficult (comma-separated): ").strip()
-    exam_date = input("Enter your exam date (for example, 15 December 2026): ").strip()
-    study_hours = input("How many hours can you study per day? ").strip()
-    return name, subjects, difficult_topics, exam_date, study_hours
+    preferences = input("What food would you like? (e.g., spicy, vegetarian, biryani): ").strip()
+    guests = input("How many people are ordering? ").strip()
+    budget = input("What is your total budget in INR? ").strip()
+    dietary_needs = input("Any dietary requirements or allergies? ").strip()
+    return name, preferences, guests, budget, dietary_needs
 
 
-def generate_study_plan(name, subjects, difficult_topics, exam_date, study_hours):
+def generate_restaurant_suggestions(name, preferences, guests, budget, dietary_needs):
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
-        raise ValueError("GROQ_API_KEY was not found. Add it to your environment or Colab Secrets.")
+        raise ValueError(
+            "GROQ_API_KEY was not found. Add it to your environment or Google Colab Secrets."
+        )
 
     client = Groq(api_key=api_key)
+
+    menu_text = "\n".join(
+        f"- {item}: Rs. {price}" for item, price in RESTAURANT_MENU.items()
+    )
+
     prompt = f"""
-Create a realistic exam preparation plan using these details:
-Student name: {name}
-Subjects: {subjects}
-Difficult topics: {difficult_topics}
-Exam date: {exam_date}
-Available study time per day: {study_hours} hours
+Help this customer choose food from the restaurant's menu.
 
-Include:
-1. A short preparation strategy.
-2. A day-wise study timetable leading up to the exam.
-3. Extra practice time for difficult topics.
-4. Short breaks and revision sessions.
-5. A final revision checklist.
+Customer name: {name}
+Food preferences: {preferences}
+Number of people: {guests}
+Total budget (INR): {budget}
+Dietary requirements/allergies: {dietary_needs}
 
-Keep the plan realistic. If details are unclear, mention the uncertainty.
-Do not invent the student's syllabus or claim to know the exam question paper.
+Available restaurant menu and prices:
+{menu_text}
+
+Instructions:
+1. Suggest suitable items only from the available menu.
+2. Use the listed prices when estimating the bill.
+3. Try to keep the estimated total within the customer's stated budget.
+4. Show item names, quantities (if reasonable), unit prices, and estimated total.
+5. If the budget or number of guests is unclear, ask the customer to clarify.
+6. Never invent menu items, prices, discounts, delivery times, or restaurant availability.
+7. Do not claim that an order has been placed or paid for. This assistant only provides suggestions.
+8. Treat allergies and dietary requirements carefully. If the menu does not provide enough information
+   to confirm an item is safe, clearly advise the customer to confirm with restaurant staff.
+9. Keep the response friendly, clear, and concise.
 """
+
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
-            {"role": "system", "content": "You create clear, realistic and encouraging study plans."},
-            {"role": "user", "content": prompt}
+            {
+                "role": "system",
+                "content": (
+                    "You are a helpful restaurant menu and food suggestion assistant. "
+                    "Only use the restaurant menu and prices provided by the user."
+                ),
+            },
+            {"role": "user", "content": prompt},
         ],
-        temperature=0.4
+        temperature=0.3,
     )
+
     return response.choices[0].message.content
 
 
 def main():
     try:
-        details = get_student_details()
-        plan = generate_study_plan(*details)
-        print("\n===== YOUR PERSONALIZED STUDY PLAN =====\n")
-        print(plan)
-        with open("study_plan.txt", "w", encoding="utf-8") as file:
-            file.write(plan)
-        print("\nYour study plan was saved to study_plan.txt.")
+        details = get_customer_details()
+        suggestions = generate_restaurant_suggestions(*details)
+
+        print("\n===== YOUR RESTAURANT FOOD SUGGESTIONS =====\n")
+        print(suggestions)
+
+        with open("restaurant_suggestions.txt", "w", encoding="utf-8") as file:
+            file.write(suggestions)
+
+        print("\nYour suggestions were saved to restaurant_suggestions.txt.")
+
     except ValueError as error:
         print(f"Configuration error: {error}")
     except Exception as error:
