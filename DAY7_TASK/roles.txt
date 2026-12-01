@@ -1,0 +1,8 @@
+Sales & Support:
+Talks to customers, understands their orders, and prepares order drafts.
+
+Operations:
+Records approved orders and sends confirmation messages.
+
+Owner:
+Reviews the order and approves or rejects it.
